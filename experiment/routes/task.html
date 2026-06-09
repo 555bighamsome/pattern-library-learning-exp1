@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <title>Pattern DSL Experiment - Task</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="dark-page">
+    <div id="experimentContent">
+        <div class="progress-bar" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="progress-info">
+                Progress: <span id="currentTrial">1</span> / <span id="totalTrials">14</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="width: 4%"></div>
+            </div>
+            <div class="progress-info">
+                <span id="percentComplete">4%</span> Complete
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="points-card" id="pointsCard" role="status" aria-live="polite">
+                <div class="points-label">Points</div>
+                <div class="points-value" id="pointsValue">0</div>
+            </div>
+
+            <div id="binaryPreviewPanel" class="panel-card preview-card binary-preview-panel">
+                <h3 class="panel-title">PREVIEW</h3>
+                <div class="binary-preview-header is-hidden">
+                    <div id="binaryPreviewTitle" class="binary-preview-title"></div>
+                </div>
+                <div id="binaryPreviewPlaceholder" class="binary-preview-placeholder">Select an operation to get started</div>
+                <div id="binaryPreviewBody" class="binary-preview-body" style="display:none;">
+                    <div id="binaryInlineOpLabel" class="binary-inline-op">add(</div>
+                    <div id="binaryOperandA" class="operand-box"></div>
+                    <div class="binary-inline-comma">,</div>
+                    <div id="binaryOperandB" class="operand-box"></div>
+                    <div class="binary-inline-close">)</div>
+                </div>
+                <div id="unaryPreviewBody" class="binary-preview-body unary-preview-body" style="display:none;">
+                    <div id="unaryInlineOpLabel" class="binary-inline-op">invert(</div>
+                    <div id="unaryOperandBox" class="operand-box"></div>
+                    <div class="binary-inline-close">)</div>
+                </div>
+                <div class="binary-preview-footer">
+                    <button id="binaryResetBtn" class="btn btn-warning binary-cancel-btn" onclick="resetPendingOperation()" disabled>
+                        ⟲ Reset
+                    </button>
+                    <button id="binaryConfirmBtn" class="btn btn-success binary-confirm-btn" onclick="confirmPendingOperation()" disabled>
+                        ✓ Confirm
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-card target-card">
+                <h3 class="panel-title"><span id="targetTitleLabel">TARGET PATTERN</span> <span id="targetNumber">1</span></h3>
+                <div id="targetPattern" class="pattern-view"></div>
+            </div>
+
+            <div class="panel-card pattern-card">
+                <h3 class="panel-title">YOUR PATTERN</h3>
+                <div class="workspace-canvas" id="workspace"></div>
+            </div>
+
+            <div class="panel-card controls-card">
+                <div class="controls-section operations-section">
+                    <h4 class="panel-subtitle">OPERATIONS</h4>
+                    <div class="section-panel">
+                    <div class="operations-grid">
+                        <button id="bin-add" data-op="add" class="transform-btn binary-btn" onclick="selectBinaryOp('add')" title="Add/OR two patterns">
+                            <span class="btn-text">add</span>
+                        </button>
+                        <button id="bin-subtract" data-op="subtract" class="transform-btn binary-btn" onclick="selectBinaryOp('subtract')" title="Subtract one pattern from another">
+                            <span class="btn-text">subtract</span>
+                        </button>
+                        <button id="bin-overlap" data-op="overlap" class="transform-btn binary-btn" onclick="selectBinaryOp('overlap')" title="Overlap/AND two patterns">
+                            <span class="btn-text">overlap</span>
+                        </button>
+                        <button class="transform-btn unary-btn" data-op="invert" onclick="applyTransform('invert')" title="Invert pattern (flip black/white)">
+                            <span class="btn-text">invert</span>
+                        </button>
+                        <button class="transform-btn unary-btn" data-op="reflect_horizontal" onclick="applyTransform('reflect_horizontal')" title="Reflect horizontally - top ⟷ bottom">
+                            <span class="btn-arrow">⇵</span>
+                            <span class="btn-text">flip_h</span>
+                        </button>
+                        <button class="transform-btn unary-btn" data-op="reflect_vertical" onclick="applyTransform('reflect_vertical')" title="Reflect vertically - left ⟷ right">
+                            <span class="btn-arrow">⇄</span>
+                            <span class="btn-text">flip_v</span>
+                        </button>
+                        <button class="transform-btn unary-btn" data-op="reflect_diag" onclick="applyTransform('reflect_diag')" title="Reflect diagonally">
+                            <span class="btn-arrow">⤢</span>
+                            <span class="btn-text">flip_d</span>
+                        </button>
+                    </div>
+                    </div>
+                </div>
+                <div class="controls-section primitives-section">
+                    <h4 class="panel-subtitle">PRIMITIVES</h4>
+                    <div class="section-panel">
+                    <div class="primitives-grid-inline">
+                        <button class="primitive-btn" data-op="blank" onclick="applyPrimitive('blank')" title="Create blank pattern">
+                            <span class="btn-icon"></span>
+                        </button>
+                        <button class="primitive-btn" data-op="line_horizontal" onclick="applyPrimitive('line_horizontal')" title="Horizontal line">
+                            <span class="btn-icon"></span>
+                        </button>
+                        <button class="primitive-btn" data-op="line_vertical" onclick="applyPrimitive('line_vertical')" title="Vertical line">
+                            <span class="btn-icon"></span>
+                        </button>
+                        <button class="primitive-btn" data-op="diagonal" onclick="applyPrimitive('diagonal')" title="Diagonal line">
+                            <span class="btn-icon"></span>
+                        </button>
+                        <button class="primitive-btn" data-op="square" onclick="applyPrimitive('square')" title="Square shape">
+                            <span class="btn-icon"></span>
+                        </button>
+                        <button class="primitive-btn" data-op="triangle" onclick="applyPrimitive('triangle')" title="Triangle shape">
+                            <span class="btn-icon"></span>
+                        </button>
+                    </div>
+                    </div>
+                </div>
+                <div class="controls-section helpers-section">
+                    <div class="helpers-header-row">
+                        <h3 class="helpers-title">YOUR HELPERS</h3>
+                    </div>
+                    <div class="section-panel helpers-panel">
+                        <div id="favoritesShelf" class="helpers-grid">
+                            <div class="helpers-empty">Favorite a step to reuse it here.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card program-card">
+                <div class="program-header">
+                    <h3>STEP SEQUENCE</h3>
+                    <button id="submitBtn" class="btn btn-success program-submit" onclick="submitAnswer()" title="Submit your answer and proceed to next pattern">
+                        <span style="font-size:1.1rem; margin-right:0.2rem;">✓</span> Submit
+                    </button>
+                </div>
+                <div class="operations-log" id="operationsLog">
+                    <span style="color: #9ca3af; font-size: 0.85rem;">Waiting for operations...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Modal for Submit Results -->
+        <div class="feedback-modal" id="feedbackModal">
+            <div class="feedback-content">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div class="feedback-message" id="feedbackMessage"></div>
+            </div>
+        </div>
+
+        <!-- Completion Modal -->
+        <div class="completion-modal modal" id="completionModal" style="display: none;">
+            <div class="modal-overlay"></div>
+            <div class="modal-content" style="max-width: 600px; background: #ffffff; color: #1e293b;">
+                <div class="completion-container">
+                    <div class="completion-header" style="background: linear-gradient(135deg, #3b82f6, #2563eb); padding: 2rem; border-radius: 12px 12px 0 0; margin: -2.5rem -3rem 2rem -3rem;">
+                        <h2 style="color: #ffffff; font-size: 1.75rem; margin: 0 0 0.5rem 0;">Experiment Complete!</h2>
+                        <p style="color: #e0f2fe; margin: 0; font-size: 1rem;">Thank you for completing the pattern matching puzzle!</p>
+                    </div>
+                    <div class="completion-body">
+                        <div style="background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; text-align: center;">
+                            <div style="color: #64748b; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem;">Final Score</div>
+                            <div style="color: #1e40af; font-size: 2rem; font-weight: 700;">
+                                <span id="finalPointsValue">0</span> / <span id="finalPointsMax">20</span>
+                            </div>
+                        </div>
+                        <div class="completion-actions" style="margin: 2rem 0 1.5rem 0;">
+                            <button class="btn btn-primary btn-large" id="continueBtn" onclick="handleTaskContinue()" style="width: 100%; padding: 1rem; font-size: 1rem; background: #3b82f6; border: none;">
+                                → Continue
+                            </button>
+                        </div>
+                        <p id="taskContinueMessage" style="display:none;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/autoScale.js"></script>
+    <script src="../js/dataSubmission.js"></script>
+    <script>
+        // Unified function to handle task continuation (only puzzleFirst flow now)
+        async function handleTaskContinue() {
+            // Always save task data first
+            if (typeof allTrialsData !== 'undefined') {
+                localStorage.setItem('taskExperimentData', JSON.stringify(allTrialsData));
+                localStorage.setItem('taskCompletionTime', new Date().toISOString());
+            }
+            
+            // Continue to freeplay
+            if (typeof enterFreePlayMode === 'function') {
+                enterFreePlayMode();
+            } else {
+                // Direct redirect as fallback
+                localStorage.setItem('clearFavoritesOnLoad', 'true');
+                window.location.href = 'freeplay.html';
+            }
+        }
+
+        // Keep old function for backward compatibility
+        async function handleTaskCompletion() {
+            await handleTaskContinue();
+        }
+    </script>
+    <script type="module" src="../js/task.js"></script>
+</body>
+</html>

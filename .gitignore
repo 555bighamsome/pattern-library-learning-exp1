@@ -1,0 +1,17 @@
+# Real DB credentials — never commit
+db_config.php
+**/db_config.php
+
+# Server logs
+*.log
+error_log
+
+# OS / editor
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+
+# Python figure outputs
+analysis/figures/
+analysis/output/

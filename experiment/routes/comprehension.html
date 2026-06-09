@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern DSL Experiment - Comprehension Check</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="light-page">
+    <div id="comprehension">
+        <h1>Comprehension Questions</h1>
+        <div class="frame">
+            <form id="prequiz">
+                <ol>
+                    <li>What is the goal of this experiment?</li>
+                    <p>
+                        <input type="radio" name="check1" value="a"> Create the shortest pattern possible for each target<br>
+                        <input type="radio" name="check1" value="b"> Recreate target patterns exactly using shapes and operations<br>
+                        <input type="radio" name="check1" value="c"> Learn to use all the available operations<br>
+                        <input type="radio" name="check1" value="d"> Save as many helpers as possible
+                    </p>
+                    
+                    <li>How are points earned?</li>
+                    <p>
+                        <input type="radio" name="check2" value="a"> By completing each pattern as quickly as possible<br>
+                        <input type="radio" name="check2" value="b"> When your pattern exactly matches the target pattern<br>
+                        <input type="radio" name="check2" value="c"> By using the fewest operations in your pattern<br>
+                        <input type="radio" name="check2" value="d"> By saving many patterns to your collection
+                    </p>
+                    
+                    <li>What happens to saved helpers?</li>
+                    <p>
+                        <input type="radio" name="check3" value="a"> They are only available for the current target<br>
+                        <input type="radio" name="check3" value="b"> They disappear after 5 targets<br>
+                        <input type="radio" name="check3" value="c"> They carry forward and can be used in all future tasks<br>
+                        <input type="radio" name="check3" value="d"> They are shared with other participants
+                    </p>
+                    
+                    <li>Which of the following is true about saved helpers?</li>
+                    <p>
+                        <input type="radio" name="check4" value="a"> You can give them custom names<br>
+                        <input type="radio" name="check4" value="b"> You can see a visual preview of what each saved helper creates<br>
+                        <input type="radio" name="check4" value="c"> You must use them in every subsequent target<br>
+                        <input type="radio" name="check4" value="d"> They can only be used once
+                    </p>
+                </ol>
+            </form>
+        </div>
+        <div class="button-group">
+            <button class="big-button" id="check-btn" disabled>Check</button>
+        </div>
+    </div>
+    
+    <div id="pass" style="display: none">
+        <h2>Congratulations! Let's begin the experiment!</h2>
+        <div class="button-group">
+            <button class="big-button" id="pass-btn">>></button>
+        </div>
+    </div>
+    
+    <div id="retry" style="display: none">
+        <h2>Oops, please read the instructions carefully and try again.</h2>
+        <div class="button-group">
+            <button class="big-button" id="retry-btn"><< Instructions</button>
+        </div>
+    </div>
+    
+    <script src="../js/comprehension.js"></script>
+</body>
+</html>
